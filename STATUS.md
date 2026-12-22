@@ -57,11 +57,11 @@ The offline eval uses `CorpusGenerator` (deterministic, reads fact values verbat
 4. `src/rag/compose.py` / `src/rag/pipeline.py`: statement-help link-out composition and allowlisted per-turn structured logging.
 5. `src/api/main.py`: lifespan checks Chroma only when `USE_CHROMA=true`, otherwise reads precomputed vector count; serves `web/dist` with SPA fallback on one port.
 6. `src/ingest/export_vectors.py`: reproducible export of `data/chunks/chunks_vectors.json` (80 chunks, dim 384).
-7. Vercel: `vercel.json`, `api/index.py`, `api/requirements.txt` (slim runtime), `web/vercel.json` (optional split frontend deploy). CI: `.github/workflows/ci.yml` (`ruff` → `mypy --strict` → `pytest` → eval smoke → `docker build`, plus non-blocking `pip-audit` and `npm audit --audit-level=high`).
+7. Vercel Services: `vercel.json` (`app` = FastAPI at `.`, `web` = Vite at `web/`, public `/api/(.*)` → `app` and `/(.*)` → `web`, no bindings), `api/requirements.txt` (slim runtime via `app.installCommand`), `api/index.py` (alternative file-based `/api` entrypoint), `web/vercel.json` (standalone frontend deploy). CI: `.github/workflows/ci.yml` (`ruff` → `mypy --strict` → `pytest` → eval smoke → `docker build`, plus non-blocking `pip-audit` and `npm audit --audit-level=high`).
 
 ## Known limitations
 
 - **Docker build** was not executed locally (Docker CLI is not installed on this machine); `.github/workflows/ci.yml` runs `docker build -t groww-mf-assistant:ci .` on `ubuntu-latest`.
 - **Live Groq latency** varies with provider load and rate limits; the first live request after idle can exceed the 1.5 s TTFT target, and bursts above ~20 requests/min may trigger provider throttling (the app degrades gracefully to a static grounded fallback). Offline eval gates measure the deterministic path.
-- **Vercel Hobby plan** limits function memory/duration; `vercel.json` requests 1024 MB and 60 s, so a Pro plan (or a split deploy with a dedicated Python host) is recommended for production traffic.
+- **Vercel Hobby plan** limits function memory/duration; `vercel.json` sets `maxDuration: 60` on the `app` service, and production traffic may require a Pro plan (or a dedicated Python host) for more memory/concurrency.
 - Port 8000 was occupied by another local service during verification, so the local smoke ran on port 8001; the container exposes 8000 as specified.

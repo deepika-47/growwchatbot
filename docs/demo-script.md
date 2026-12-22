@@ -75,4 +75,4 @@ npm --prefix web run test:e2e
 docker build -t groww-mf-assistant:1.0 .
 ```
 
-**Show:** 173 tests passing, 30/30 golden cases and `gates=True` in `eval/report.json`, allowlisted logs in `eval/observability.log`, and a one-port container serving `/` and `/api/health`. On Vercel, `vercel.json` + `api/index.py` + `api/requirements.txt` serve the same UI and API with precomputed vectors and no `torch`/`chromadb` in the function.
+**Show:** 173 tests passing, 30/30 golden cases and `gates=True` in `eval/report.json`, allowlisted logs in `eval/observability.log`, and a one-port container serving `/` and `/api/health`. On Vercel, `vercel.json` Services (`app` → `src.api.main:app`, `web` → Vite) + `api/requirements.txt` serve the same UI and API with precomputed vectors and no `torch`/`chromadb` in the function.
