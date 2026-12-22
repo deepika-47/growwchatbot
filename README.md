@@ -84,7 +84,7 @@ Structured logs include only the §18.1 allowlisted fields (`ts`, `level`, `even
 ### Vercel (single project, Services mode, same-origin)
 
 - Root `vercel.json` uses Vercel Services: `app` (`root: "."`, `framework: "fastapi"`, `entrypoint: "src.api.main:app"`) and `web` (`root: "web"`, `framework: "vite"`), with top-level rewrites `/api/(.*)` → `app` and `/(.*)` → `web`. No service bindings are needed because the browser calls same-origin `/api/*`.
-- The `app` service overrides `installCommand` with `pip install -r api/requirements.txt` (slim runtime: no torch/Chroma/sentence-transformers) and sets `maxDuration: 60` plus `includeFiles` for `data/chunks/chunks_vectors.json`, `data/schemes.json` and `data/processed/**`.
+- The `app` service overrides `installCommand` with `pip install -r api/requirements.txt` (slim runtime: no torch/Chroma/sentence-transformers), sets `maxDuration: 60`, and uses `includeFiles` glob `data/{chunks/chunks_vectors.json,schemes.json,processed/**}` so the precomputed vectors and fact sources are in the function bundle.
 - Set `GROQ_API_KEY` in Vercel Project Settings → Environment Variables. `VITE_API_BASE_URL` can stay empty for same-origin calls; `web/vercel.json` carries the standalone Vite config.
 - For a split deploy (Vercel UI + external Python backend), set `VITE_API_BASE_URL` at build time and add the Vercel origin to backend `ALLOWED_ORIGINS`.
 

@@ -9,11 +9,7 @@
       "functions": {
         "**/*.py": {
           "maxDuration": 60,
-          "includeFiles": [
-            "data/chunks/chunks_vectors.json",
-            "data/schemes.json",
-            "data/processed/**"
-          ]
+          "includeFiles": "data/{chunks/chunks_vectors.json,schemes.json,processed/**}"
         }
       }
     },
