@@ -969,7 +969,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "sentences={sentence_count_compliance} p95={latency_p95_ms}ms "
             "ttft_p95={ttft_p95_ms}ms".format(**metrics)
         )
-    print(f"gates={report.get('all_gates_pass')}")
+    print(f"gates={'smoke' if args.smoke else report.get('all_gates_pass')}")
     if not args.smoke and not report.get("all_gates_pass"):
         return 1
     return 0

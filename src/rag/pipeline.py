@@ -35,7 +35,7 @@ from src.rag.guards import RateLimiter, check_message, scan
 from src.rag.intent import Intent, classify
 from src.rag.prompts import PROMPT_VERSION, SYSTEM_JSON, SYSTEM_STREAM
 from src.rag.resolve import SchemeIndex, load_scheme_index, resolve_scheme
-from src.rag.retrieve import ChromaRetriever
+from src.rag.retrieve import get_retriever
 from src.rag.session import SessionStore
 from src.rag.types import ChatResponse, GeneratedAnswer, ScoredChunk, StreamEvent
 from src.rag.validate import (
@@ -93,7 +93,7 @@ class RAGPipeline:
     ) -> None:
         self.settings = settings if settings is not None else get_settings()
         self.retriever = (
-            retriever if retriever is not None else ChromaRetriever(self.settings)
+            retriever if retriever is not None else get_retriever(self.settings)
         )
         self.generator = (
             generator if generator is not None else GroqGenerator(self.settings)

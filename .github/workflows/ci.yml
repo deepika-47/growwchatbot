@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  GROQ_API_KEY: ci-placeholder-not-used-offline
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+      - name: Ruff lint
+        run: python -m ruff check src tests eval/run_eval.py api
+      - name: Ruff format
+        run: python -m ruff format --check src tests eval/run_eval.py api
+      - name: Mypy strict
+        run: >-
+          python -m mypy --strict src/rag src/config.py src/api/sse.py src/api/main.py
+          tests/test_guards.py tests/test_intent.py tests/test_generation.py
+          tests/test_api.py tests/test_validator.py tests/test_resilience.py
+      - name: Pytest
+        run: python -m pytest -q
+      - name: Eval smoke
+        run: python -m eval.run_eval --mode offline --smoke
+      - name: Dependency audit (non-blocking)
+        continue-on-error: true
+        run: pip-audit
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build UI
+        run: npm run build
+      - name: Dependency audit (non-blocking)
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container image
+        run: docker build -t groww-mf-assistant:ci .

@@ -1,0 +1,15 @@
+# Slim runtime for Vercel Python functions (no torch / Chroma / sentence-transformers).
+# Precomputed vectors in data/chunks/chunks_vectors.json power retrieval; when the
+# embedding model is unavailable, the retriever uses a pure-Python BM25 fallback.
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.14.4
+pydantic-settings==2.15.0
+python-dotenv==1.0.1
+httpx==0.29.0
+PyYAML==6.0.5
+sse-starlette==2.4.1
+selectolax==0.4.13
+rapidfuzz==3.14.6
+tiktoken==0.14.0
+groq==1.7.0

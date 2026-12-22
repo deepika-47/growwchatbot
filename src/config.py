@@ -51,6 +51,9 @@ class Settings(BaseSettings):
     # Vector store / retrieval
     chroma_dir: str = "data/chroma"
     chroma_collection: str = "hdfc_mf_faq_v1"
+    # Precomputed chunk vectors for serverless deployments (no local model/Chroma).
+    precomputed_chunks_path: str = "data/chunks/chunks_vectors.json"
+    use_chroma: bool = False
     top_k: int = Field(default=4, gt=0)
     candidate_pool: int = Field(default=12, gt=0)
     min_score: float = Field(default=0.35, ge=0.0, le=1.0)

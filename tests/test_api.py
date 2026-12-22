@@ -116,6 +116,7 @@ def test_health_reports_not_ready_when_index_is_empty(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("CHROMA_DIR", str(tmp_path / "no-index"))
+    monkeypatch.setenv("PRECOMPUTED_CHUNKS_PATH", str(tmp_path / "no-vectors.json"))
     get_settings.cache_clear()
     local_app = create_app()
     with TestClient(local_app) as client:

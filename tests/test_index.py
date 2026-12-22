@@ -193,6 +193,7 @@ def test_health_reports_ready_after_build(
 ) -> None:
     monkeypatch.setenv("CHROMA_DIR", str(built.chroma_dir))
     monkeypatch.setenv("CHROMA_COLLECTION", built.collection)
+    monkeypatch.setenv("USE_CHROMA", "true")
     get_settings.cache_clear()
     app = create_app()
     with TestClient(app) as client:

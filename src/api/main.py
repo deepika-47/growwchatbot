@@ -14,7 +14,6 @@ from fastapi.staticfiles import StaticFiles
 from src.api.routes import router
 from src.config import get_settings
 from src.errors import AppError, CorpusError
-from src.ingest.index import Indexer
 from src.logging import configure_logging, log_event
 from src.rag.pipeline import RAGPipeline
 
@@ -33,16 +32,38 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     log_event(logger, "startup", model=settings.groq_model)
     try:
         try:
-            stats = Indexer(settings).stats()
-            app.state.ready = stats.count > 0
-            app.state.chunk_count = stats.count
-            app.state.index_stats = stats
-            log_event(
-                logger,
-                "index_ready" if app.state.ready else "index_empty",
-                status=stats.count,
-            )
-        except CorpusError as exc:
+            precomputed = Path(settings.precomputed_chunks_path)
+            if settings.use_chroma and Path(settings.chroma_dir).exists():
+                from src.ingest.index import Indexer
+
+                stats = Indexer(settings).stats()
+                app.state.ready = stats.count > 0
+                app.state.chunk_count = stats.count
+                app.state.index_stats = stats
+                log_event(
+                    logger,
+                    "index_ready" if app.state.ready else "index_empty",
+                    status=stats.count,
+                )
+            elif precomputed.is_file():
+                import json
+
+                payload = json.loads(precomputed.read_text(encoding="utf-8"))
+                count = int(payload.get("count") or len(payload.get("chunks", [])) or 0)
+                app.state.ready = count > 0
+                app.state.chunk_count = count
+                app.state.index_stats = {"source": "precomputed", "count": count}
+                log_event(
+                    logger,
+                    "index_ready" if app.state.ready else "index_empty",
+                    status=count,
+                )
+            else:
+                app.state.ready = False
+                app.state.chunk_count = 0
+                app.state.index_stats = None
+                log_event(logger, "index_empty", status=0)
+        except (CorpusError, OSError, ValueError) as exc:
             app.state.ready = False
             log_event(logger, "index_unavailable", level=logging.WARNING)
             logger.debug("index unavailable: %s", exc)
@@ -73,7 +94,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(router)
 
-    web_dist = Path("web/dist")
+    web_dist = Path(__file__).resolve().parents[2] / "web" / "dist"
     if (web_dist / "index.html").is_file():
         assets = web_dist / "assets"
         if assets.is_dir():

@@ -13,6 +13,7 @@ __pycache__/
 .mypy_cache/
 
 # Generated data (processed/ and chunks/ are committed for reproducibility)
+# Vercel/serverless serves precomputed vectors in data/chunks/chunks_vectors.json.
 data/raw/
 data/chroma/
 HF_HOME/
@@ -23,9 +24,9 @@ web/dist/
 web/test-results/
 web/playwright-report/
 
-# Generated reports and logs
-eval/report.json
+# Logs (keep the P10 observability evidence)
 *.log
+!eval/observability.log
 
 # OS
 .DS_Store
