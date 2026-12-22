@@ -1,0 +1,128 @@
+"""Token-budgeted context assembly with numbered, untrusted data blocks."""
+
+from __future__ import annotations
+
+import html
+from collections.abc import Sequence
+from dataclasses import dataclass, replace
+from functools import lru_cache
+
+import tiktoken
+
+from src.config import Settings, get_settings
+from src.rag.prompts import render_user
+from src.rag.types import ScoredChunk
+
+
+@lru_cache(maxsize=1)
+def _encoder() -> tiktoken.Encoding:
+    return tiktoken.get_encoding("cl100k_base")
+
+
+def count_tokens(text: str) -> int:
+    return len(_encoder().encode(text))
+
+
+def _truncate(text: str, limit: int) -> str:
+    tokens = _encoder().encode(text)
+    if len(tokens) <= limit:
+        return text
+    return _encoder().decode(tokens[:limit])
+
+
+def _block(
+    chunk: ScoredChunk,
+    block_id: int,
+    max_tokens: int,
+    *,
+    body_limit: int | None = None,
+) -> str:
+    data = chunk.chunk
+    scheme = html.escape(data.scheme_name or data.scheme_id, quote=True)
+    section = html.escape(data.section, quote=True)
+    prefix = f'<context id="{block_id}" scheme="{scheme}" section="{section}">\n'
+    suffix = "\n</context>"
+    overhead = count_tokens(prefix + suffix)
+    available = max(1, max_tokens - overhead) if body_limit is None else body_limit
+    body = _truncate(html.escape(data.text, quote=False), available)
+    return prefix + body + suffix
+
+
+def _render(chunks: Sequence[ScoredChunk], budget: int) -> str:
+    return "\n\n".join(
+        _block(chunk, block_id, budget)
+        for block_id, chunk in enumerate(chunks, start=1)
+    )
+
+
+@dataclass(frozen=True)
+class PromptContext:
+    system: str
+    context_text: str
+    question: str
+    last_scheme_id: str | None
+    chunks: tuple[ScoredChunk, ...]
+
+    def with_system(self, system: str) -> PromptContext:
+        return replace(self, system=system)
+
+    def messages(self) -> list[dict[str, str]]:
+        user = render_user(self.question, self.last_scheme_id)
+        if self.context_text:
+            user = f"{self.context_text}\n\n{user}"
+        return [
+            {"role": "system", "content": self.system},
+            {"role": "user", "content": user},
+        ]
+
+
+def build_context(
+    chunks: Sequence[ScoredChunk],
+    question: str,
+    *,
+    system: str,
+    last_scheme_id: str | None = None,
+    settings: Settings | None = None,
+) -> PromptContext:
+    """Assemble a prompt within budget, dropping the oldest block first."""
+    config = settings if settings is not None else get_settings()
+    system = _truncate(system, config.system_token_budget)
+    question = _truncate(question.strip(), config.question_token_budget)
+
+    kept = list(chunks)
+    context_text = _render(kept, config.context_token_budget)
+    while kept and count_tokens(context_text) > config.context_token_budget:
+        if len(kept) > 1:
+            # Preserve a promoted fact card at the front; drop the next-lowest
+            # priority block so canonical facts survive tight budgets.
+            drop_index = 1 if kept[0].chunk.section == "Fact Card" else 0
+            if drop_index >= len(kept):
+                drop_index = 0
+            kept.pop(drop_index)
+            context_text = _render(kept, config.context_token_budget)
+            continue
+        # A single oversized block still has to fit: shrink just its body.
+        data = kept[0].chunk
+        scheme = html.escape(data.scheme_name or data.scheme_id, quote=True)
+        section = html.escape(data.section, quote=True)
+        prefix = f'<context id="1" scheme="{scheme}" section="{section}">\n'
+        overhead = count_tokens(prefix + "\n</context>")
+        body_limit = max(1, config.context_token_budget - overhead - 1)
+        while True:
+            context_text = _block(
+                kept[0], 1, config.context_token_budget, body_limit=body_limit
+            )
+            if count_tokens(context_text) <= config.context_token_budget:
+                break
+            if body_limit <= 1:
+                context_text = _truncate(context_text, config.context_token_budget)
+                break
+            body_limit -= 1
+
+    return PromptContext(
+        system=system,
+        context_text=context_text,
+        question=question,
+        last_scheme_id=last_scheme_id,
+        chunks=tuple(kept),
+    )

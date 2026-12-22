@@ -1,0 +1,102 @@
+[
+  {
+    "query": "expense ratio of hdfc elss tax saver fund",
+    "expected_scheme_id": "hdfc-elss",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "expense ratio elss",
+    "expected_scheme_id": "hdfc-elss",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "exit load flexi cap",
+    "expected_scheme_id": "hdfc-flexi-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "minimum sip flexi cap",
+    "expected_scheme_id": "hdfc-flexi-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "benchmark large cap",
+    "expected_scheme_id": "hdfc-large-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "riskometer large cap",
+    "expected_scheme_id": "hdfc-large-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "expense ratio mid cap",
+    "expected_scheme_id": "hdfc-mid-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "minimum lumpsum mid cap",
+    "expected_scheme_id": "hdfc-mid-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "exit load of hdfc elss tax saver fund",
+    "expected_scheme_id": "hdfc-elss",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "category flexi cap",
+    "expected_scheme_id": "hdfc-flexi-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "TER of flexi cap",
+    "expected_scheme_id": "hdfc-flexi-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "redemption charge for mid cap",
+    "expected_scheme_id": "hdfc-mid-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "minimum sip amount in large cap",
+    "expected_scheme_id": "hdfc-large-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "lock in period of hdfc elss tax saver fund",
+    "expected_scheme_id": "hdfc-elss",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "risk level of mid cap fund",
+    "expected_scheme_id": "hdfc-mid-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "expense ratio of hdfc large cap fund",
+    "expected_scheme_id": "hdfc-large-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "benchmark of hdfc mid cap fund",
+    "expected_scheme_id": "hdfc-mid-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "category of hdfc elss tax saver",
+    "expected_scheme_id": "hdfc-elss",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "exit load of hdfc large cap fund",
+    "expected_scheme_id": "hdfc-large-cap",
+    "expected_section": "Fact Card"
+  },
+  {
+    "query": "minimum investment in flexi cap fund",
+    "expected_scheme_id": "hdfc-flexi-cap",
+    "expected_section": "Fact Card"
+  }
+]

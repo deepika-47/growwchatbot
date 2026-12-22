@@ -1,0 +1,11 @@
+# Development and test dependencies
+# Pin exact versions after the first successful install on the target host.
+
+pytest==8.4.2
+pytest-asyncio==0.26.0
+respx>=0.22,<1
+ruff==0.17.6
+mypy==1.20.2
+types-PyYAML==6.0.12.20261220
+pip-audit>=2.7,<3
+playwright>=1.49,<2

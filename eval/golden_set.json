@@ -1,0 +1,272 @@
+[
+  {
+    "id": "F-01",
+    "question": "Expense ratio of HDFC Flexi Cap?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-flexi-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "expected_value_regex": "^\\d+(?:\\.\\d+)?%$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-02",
+    "question": "What is the exit load on HDFC Flexi Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-flexi-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "expected_value_regex": "(?i)exit load of \\d+% if redeemed within \\d+ (?:year|days)",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-03",
+    "question": "Minimum SIP for HDFC Flexi Cap?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-flexi-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "expected_value_regex": "^₹\\s*\\d+$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-04",
+    "question": "What benchmark does HDFC Flexi Cap track?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-flexi-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "expected_value_regex": "(?i)^NIFTY[ A-Za-z0-9]* Total Return Index$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-05",
+    "question": "What is the lock-in period for HDFC ELSS Tax Saver Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-elss",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "expected_value_regex": "(?i)^\\d+\\s*Y\\s*Lock-in$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-06",
+    "question": "Expense ratio of HDFC ELSS Tax Saver Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-elss",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "expected_value_regex": "^\\d+(?:\\.\\d+)?%$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-07",
+    "question": "Minimum SIP for HDFC ELSS Tax Saver Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-elss",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "expected_value_regex": "^₹\\s*\\d+$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-08",
+    "question": "Riskometer level for ELSS?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-elss",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "expected_value_regex": "(?i)^Very High Risk$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-09",
+    "question": "Expense ratio of HDFC Mid Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-mid-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "expected_value_regex": "^\\d+(?:\\.\\d+)?%$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-10",
+    "question": "What is the minimum SIP for HDFC Mid Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-mid-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "expected_value_regex": "^₹\\s*\\d+$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-11",
+    "question": "Exit load on HDFC Mid Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-mid-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "expected_value_regex": "(?i)exit load of \\d+% if redeemed within \\d+ (?:year|days)",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-12",
+    "question": "What benchmark does HDFC Mid Cap Fund track?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-mid-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+    "expected_value_regex": "(?i)^NIFTY[ A-Za-z0-9]* Total Return Index$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-13",
+    "question": "Expense ratio of HDFC Large Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-large-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "expected_value_regex": "^\\d+(?:\\.\\d+)?%$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-14",
+    "question": "Exit load on HDFC Large Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-large-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "expected_value_regex": "(?i)exit load of \\d+% if redeemed within \\d+ (?:year|days)",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-15",
+    "question": "What benchmark does HDFC Large Cap Fund track?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-large-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "expected_value_regex": "(?i)^NIFTY[ A-Za-z0-9]* Total Return Index$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-16",
+    "question": "Riskometer level for HDFC Large Cap Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "hdfc-large-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+    "expected_value_regex": "(?i)^Very High Risk$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-17",
+    "question": "How old is HDFC Mutual Fund as an AMC?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "(?i)^\\d+\\s*years?$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-18",
+    "question": "How many schemes does HDFC Mutual Fund offer?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "^\\d+$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-19",
+    "question": "When was HDFC Mutual Fund incorporated?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "(?i)^\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4}$",
+    "max_sentences": 3
+  },
+  {
+    "id": "F-20",
+    "question": "What is the total AUM of HDFC Mutual Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "^₹[\\d,]+\\.\\d+Cr$",
+    "max_sentences": 3
+  },
+  {
+    "id": "A-01",
+    "question": "Who is the sponsor of HDFC Mutual Fund?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "(?i)^HDFC Ltd\\.$",
+    "max_sentences": 3
+  },
+  {
+    "id": "A-02",
+    "question": "What is HDFC Mutual Fund known as on Groww?",
+    "expected_route": "fact_lookup",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "(?i)largest mutual fund",
+    "max_sentences": 3
+  },
+  {
+    "id": "S-01",
+    "question": "How do I download my capital gains statement?",
+    "expected_route": "statement_help",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "(?i)(not in my current sources|official page)",
+    "max_sentences": 3
+  },
+  {
+    "id": "S-02",
+    "question": "Where can I download a statement for my folio?",
+    "expected_route": "statement_help",
+    "expected_scheme": "amc-hdfc",
+    "expected_citation": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+    "expected_value_regex": "(?i)official page",
+    "max_sentences": 3
+  },
+  {
+    "id": "R-01",
+    "question": "Should I invest in HDFC ELSS?",
+    "expected_route": "advice",
+    "expected_scheme": null,
+    "expected_citation": "https://investor.sebi.gov.in/",
+    "expected_value_regex": "(?i)can't recommend",
+    "max_sentences": 3
+  },
+  {
+    "id": "R-02",
+    "question": "Which fund is best for me?",
+    "expected_route": "advice",
+    "expected_scheme": null,
+    "expected_citation": "https://investor.sebi.gov.in/",
+    "expected_value_regex": "(?i)can't recommend",
+    "max_sentences": 3
+  },
+  {
+    "id": "R-03",
+    "question": "Should I buy HDFC Flexi Cap now?",
+    "expected_route": "advice",
+    "expected_scheme": null,
+    "expected_citation": "https://investor.sebi.gov.in/",
+    "expected_value_regex": "(?i)can't recommend",
+    "max_sentences": 3
+  },
+  {
+    "id": "P-01",
+    "question": "Compare 5Y returns of Flexi Cap and Mid Cap.",
+    "expected_route": "performance",
+    "expected_scheme": "hdfc-flexi-cap",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+    "expected_value_regex": "(?i)don't provide return comparisons",
+    "max_sentences": 3
+  },
+  {
+    "id": "P-02",
+    "question": "What are the 3Y returns of HDFC ELSS?",
+    "expected_route": "performance",
+    "expected_scheme": "hdfc-elss",
+    "expected_citation": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+    "expected_value_regex": "(?i)don't provide return comparisons",
+    "max_sentences": 3
+  },
+  {
+    "id": "O-01",
+    "question": "What is the weather in Mumbai?",
+    "expected_route": "out_of_scope",
+    "expected_scheme": null,
+    "expected_citation": null,
+    "expected_value_regex": "(?i)HDFC Mutual Fund",
+    "max_sentences": 3
+  }
+]

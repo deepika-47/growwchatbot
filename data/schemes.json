@@ -1,0 +1,49 @@
+{
+  "schemes": [
+    {
+      "scheme_id": "hdfc-large-cap",
+      "display_name": "HDFC Large Cap Fund - Direct Growth",
+      "short_name": "Large Cap",
+      "category": "large_cap",
+      "page_type": "scheme",
+      "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "aliases": ["large cap", "largecap", "bluechip", "hdfc large cap"]
+    },
+    {
+      "scheme_id": "hdfc-flexi-cap",
+      "display_name": "HDFC Flexi Cap Fund - Direct Plan Growth",
+      "short_name": "Flexi Cap",
+      "category": "flexi_cap",
+      "page_type": "scheme",
+      "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "aliases": ["flexi", "flexi cap", "equity fund", "hdfc equity fund", "flexicap"]
+    },
+    {
+      "scheme_id": "hdfc-elss",
+      "display_name": "HDFC ELSS Tax Saver Fund - Direct Plan Growth",
+      "short_name": "ELSS",
+      "category": "elss",
+      "page_type": "scheme",
+      "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+      "aliases": ["elss", "tax saver", "taxsaver", "elss tax saver"]
+    },
+    {
+      "scheme_id": "hdfc-mid-cap",
+      "display_name": "HDFC Mid Cap Fund - Direct Growth",
+      "short_name": "Mid Cap",
+      "category": "mid_cap",
+      "page_type": "scheme",
+      "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "aliases": ["mid cap", "midcap", "hdfc mid cap"]
+    },
+    {
+      "scheme_id": "amc-hdfc",
+      "display_name": "HDFC Mutual Fund",
+      "short_name": "HDFC MF",
+      "category": "amc",
+      "page_type": "amc",
+      "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "aliases": ["amc", "fund house", "hdfc mf", "hdfc mutual fund"]
+    }
+  ]
+}

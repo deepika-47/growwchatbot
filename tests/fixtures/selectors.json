@@ -1,0 +1,67 @@
+{
+  "_comment": "Inspected from the 5 saved snapshots on 2026-11-29. Extraction config lives here (not in Python); a Groww markup change should only require editing this file.",
+  "noise_selectors": [
+    "nav",
+    "header",
+    "footer",
+    "aside",
+    "script",
+    "style",
+    "noscript",
+    "form",
+    "[class*=app-download]",
+    "[id*=app-download]",
+    "[class*=related-fund]",
+    "[id*=related-fund]",
+    "[class*=disclaimer]",
+    "[id*=disclaimer]",
+    "[class*=cookie-banner]",
+    "[id*=cookie-banner]"
+  ],
+  "noise_text_patterns": [
+    "^Home\\s*>",
+    "SWP calculator",
+    "Also manages these schemes",
+    "View Mutual Funds from Other AMCs",
+    "Returns calculator"
+  ],
+  "content_selectors": ["main", "article", "[role=main]"],
+  "section_headings": ["h2", "h3"],
+  "fact_patterns": {
+    "expense_ratio": "Expense ratio\\s+([0-9]+\\.[0-9]+%)",
+    "exit_load": "Exit load, stamp duty and tax\\s+Exit load\\s+(Nil|Exit load of 1%[^;]{0,80}?(?:year\\.?|months\\.?))",
+    "min_sip": "Min\\. for SIP\\s+(₹\\s*[0-9,]+)",
+    "min_lumpsum": "Min\\. for 1st investment\\s+(₹\\s*[0-9,]+)",
+    "lock_in": "(\\d+Y Lock-in)",
+    "riskometer": "(?:Equity\\s+[A-Za-z ]+?\\s+)?(Very High Risk|Moderately High Risk|Moderate Risk|High Risk|Low Risk)",
+    "benchmark": "Fund benchmark\\s+(NIFTY [A-Za-z0-9 ]+? Total Return Index)",
+    "category": "Rank \\( ?(Equity\\s+(?:ELSS|Flexi Cap|Large Cap|Mid Cap|Small Cap|Multi Cap)) ?\\)",
+    "plan_type": "HDFC .*?(Direct Plan Growth|Direct Growth)"
+  },
+  "scopes": {
+    "*": {
+      "expense_ratio": "header_cards",
+      "exit_load": "exit_load_section",
+      "min_sip": "minimum_investments",
+      "min_lumpsum": "minimum_investments",
+      "lock_in": "lock_in_chip",
+      "riskometer": "risk_badge",
+      "benchmark": "about_section",
+      "category": "rank_text",
+      "plan_type": "page_title"
+    },
+    "hdfc-elss": {
+      "exit_load": "exit_load_section"
+    }
+  },
+  "source_scopes": {
+    "header_cards": ["div,span"],
+    "exit_load_section": ["div,h3,h4"],
+    "minimum_investments": ["div"],
+    "lock_in_chip": ["div,span"],
+    "risk_badge": ["div,span"],
+    "about_section": ["div,span"],
+    "rank_text": ["div,span"],
+    "page_title": ["h1,title"]
+  }
+}

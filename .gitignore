@@ -1,0 +1,32 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Generated data (processed/ and chunks/ are committed for reproducibility)
+data/raw/
+data/chroma/
+HF_HOME/
+
+# Frontend
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+
+# Generated reports and logs
+eval/report.json
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

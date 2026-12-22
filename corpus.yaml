@@ -1,0 +1,75 @@
+# Locked corpus manifest — exactly these 5 public pages, no link following.
+# URLs are copied verbatim from PRD.md §5.3. Do not add a sixth entry.
+# `selectors` is populated in P3 after inspecting the saved snapshots.
+
+entries:
+  - slug: amc-hdfc
+    scheme_id: amc-hdfc
+    page_type: amc
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+    expected_facts: []
+    selectors: {}
+
+  - slug: hdfc-large-cap
+    scheme_id: hdfc-large-cap
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+    expected_facts:
+      - expense_ratio
+      - exit_load
+      - min_sip
+      - min_lumpsum
+      - lock_in
+      - riskometer
+      - benchmark
+      - category
+      - plan_type
+    selectors: {}
+
+  - slug: hdfc-flexi-cap
+    scheme_id: hdfc-flexi-cap
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+    expected_facts:
+      - expense_ratio
+      - exit_load
+      - min_sip
+      - min_lumpsum
+      - lock_in
+      - riskometer
+      - benchmark
+      - category
+      - plan_type
+    selectors: {}
+
+  - slug: hdfc-elss
+    scheme_id: hdfc-elss
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+    expected_facts:
+      - expense_ratio
+      - exit_load
+      - min_sip
+      - min_lumpsum
+      - lock_in
+      - riskometer
+      - benchmark
+      - category
+      - plan_type
+    selectors: {}
+
+  - slug: hdfc-mid-cap
+    scheme_id: hdfc-mid-cap
+    page_type: scheme
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth
+    expected_facts:
+      - expense_ratio
+      - exit_load
+      - min_sip
+      - min_lumpsum
+      - lock_in
+      - riskometer
+      - benchmark
+      - category
+      - plan_type
+    selectors: {}
