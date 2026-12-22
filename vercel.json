@@ -1,28 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "fastapi",
-      "entrypoint": "src.api.main:app",
-      "installCommand": "pip install -r api/requirements.txt",
-      "functions": {
-        "**/*.py": {
-          "maxDuration": 60,
-          "includeFiles": "data/{chunks/chunks_vectors.json,schemes.json,processed/**}"
-        }
-      }
-    },
-    "web": {
-      "root": "web",
-      "framework": "vite",
-      "installCommand": "npm ci",
-      "buildCommand": "npm run build",
-      "outputDirectory": "dist"
-    }
-  },
+  "$schema": "https://vercel.sh",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": { "service": "app" } },
-    { "source": "/(.*)", "destination": { "service": "web" } }
+    {
+      "source": "/api/(.*)",
+      "destination": "https://onrender.com"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
+
+
