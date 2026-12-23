@@ -1,15 +1,15 @@
 {
-  "$schema": "https://vercel.sh",
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "https://onrender.com"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+"$schema": "vercel.sh",
+"rewrites": [
+{
+"source": "/api/(.)",
+"destination": "https://growwchatbot-ijie.onrender.com/api/$1"
+},
+{
+"source": "/(.)",
+"destination": "/index.html"
+}
+]
 }
 
 
