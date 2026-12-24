@@ -92,6 +92,10 @@ Structured logs include only the §18.1 allowlisted fields (`ts`, `level`, `even
 
 `Dockerfile` follows `architecture.md §16.3`: Node builds `web/dist`, Python installs `requirements.txt`, copies `src/`, `data/` and `web/dist`, and warms the MiniLM cache. `GROQ_API_KEY` is supplied at container run time. `GET /api/health` returns `200` once the index is ready.
 
+### Render (Docker Web Service)
+
+Use the repo `deepika-47/growwchatbot`, branch `main`, Language **Docker**, Root Directory blank. In **Advanced → Dockerfile Path**, set `Dockerfile.render`: it builds the same API+UI container with `api/requirements.txt` (no torch/Chroma/MiniLM), so it fits a 512 MB Free instance and uses precomputed vectors. Add env vars `GROQ_API_KEY` = your Groq key and `PORT` = `8000`. Health check path: `/api/health`. The default root `Dockerfile` also works on paid plans with more build memory.
+
 ## Evaluation & observability
 
 `eval/golden_set.json` has 30 cases (20 scheme facts, 2 AMC facts, 2 statement requests, 3 advice refusals, 2 performance refusals, 1 out-of-scope) plus PII and unsupported probes. `eval/report.json` records the full offline run; `eval/observability.log` contains structured allowlisted logs from 20 mixed live requests. See [`STATUS.md`](STATUS.md) for the final metrics and known limitations.
